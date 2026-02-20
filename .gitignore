@@ -2,3 +2,7 @@ node_modules/
 dist/
 .env
 *.local
+
+data/harness.db
+data/harness.db-wal
+data/harness.db-shm

@@ -5,5 +5,5 @@ pnpm lint
 echo "=== Typecheck ==="
 pnpm typecheck
 echo "=== Test ==="
-pnpm test run
+pnpm test
 echo "✅ All checks passed"
