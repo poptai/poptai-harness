@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popt.ai – Kontaktní formuláře</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #1a73e8;
+  --blue-light: #e8f0fe;
+  --blue-hover: #174ea6;
+  --gray-50: #f8f9fa;
+  --gray-100: #f1f3f4;
+  --gray-200: #e8eaed;
+  --gray-300: #dadce0;
+  --gray-400: #bdc1c6;
+  --gray-500: #9aa0a6;
+  --gray-600: #80868b;
+  --gray-700: #5f6368;
+  --gray-800: #3c4043;
+  --gray-900: #202124;
+  --red: #d93025;
+  --green: #188038;
+  --yellow: #f9ab00;
+  --sidebar-w: 240px;
+  --header-h: 64px;
+}
+
+body {
+  font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  height: var(--header-h);
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.logo svg { width: 28px; height: 28px; }
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.logo-text span { color: var(--blue); font-weight: 700; }
+
+.search-bar {
+  flex: 1;
+  max-width: 720px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gray-100);
+  padding: 0 48px;
+  font-size: 15px;
+  color: var(--gray-900);
+  outline: none;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.search-bar input:focus {
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(32,33,36,.28);
+}
+
+.search-bar input::placeholder { color: var(--gray-500); }
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-600);
+}
+
+.search-clear {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--gray-600);
+  font-size: 18px;
+  display: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  line-height: 28px;
+  text-align: center;
+}
+
+.search-clear:hover { background: var(--gray-200); }
+.search-clear.visible { display: block; }
+
+.header-stats {
+  font-size: 13px;
+  color: var(--gray-600);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+/* Main layout */
+.main {
+  display: flex;
+  height: calc(100vh - var(--header-h));
+  margin-top: var(--header-h);
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--gray-50);
+  border-right: 1px solid var(--gray-200);
+  padding: 12px 0;
+  overflow-y: auto;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 0 24px 24px 0;
+  margin-right: 12px;
+  font-size: 14px;
+  color: var(--gray-800);
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.sidebar-item:hover { background: var(--gray-200); }
+
+.sidebar-item.active {
+  background: var(--blue-light);
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.sidebar-icon {
+  width: 20px;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sidebar-count {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: right;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--gray-200);
+  margin: 8px 24px;
+}
+
+.sidebar-heading {
+  padding: 8px 24px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.category-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* Email list */
+.email-list-container {
+  flex: 1;
+  min-width: 340px;
+  max-width: 480px;
+  border-right: 1px solid var(--gray-200);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.email-list-toolbar {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray-600);
+  min-height: 44px;
+  background: #fff;
+}
+
+.sort-btn {
+  background: none;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--gray-700);
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.sort-btn:hover { background: var(--gray-100); }
+.sort-btn.active { background: var(--blue-light); color: var(--blue); border-color: var(--blue); }
+
+.email-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.email-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--gray-100);
+  transition: background 0.1s;
+  gap: 12px;
+}
+
+.email-item:hover { background: var(--gray-50); }
+.email-item.active { background: var(--blue-light); }
+
+.email-item.unread .email-sender { font-weight: 700; }
+.email-item.unread .email-preview { color: var(--gray-800); }
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.email-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.email-top-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.email-sender {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.email-date {
+  font-size: 12px;
+  color: var(--gray-600);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.email-preview {
+  font-size: 13px;
+  color: var(--gray-600);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.email-category-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Detail panel */
+.detail-panel {
+  flex: 1;
+  background: #fff;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-500);
+}
+
+.detail-empty svg {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 24px;
+  opacity: 0.3;
+}
+
+.detail-empty p {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.detail-empty small {
+  font-size: 13px;
+  color: var(--gray-400);
+}
+
+.detail-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.detail-subject {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.detail-category-badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.detail-sender-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.detail-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.detail-sender-info { flex: 1; }
+
+.detail-sender-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.detail-sender-email {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+.detail-date {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+.detail-body {
+  padding: 24px 32px;
+  flex: 1;
+}
+
+.detail-message {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gray-800);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-bottom: 24px;
+}
+
+.detail-fields {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+
+.detail-fields h4 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.detail-field {
+  display: flex;
+  padding: 6px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.detail-field:last-child { border-bottom: none; }
+
+.detail-field-label {
+  width: 140px;
+  color: var(--gray-600);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.detail-field-value {
+  color: var(--gray-900);
+  word-break: break-all;
+}
+
+.detail-field-value a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.detail-field-value a:hover { text-decoration: underline; }
+
+/* Loading */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.3s;
+}
+
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text { font-size: 15px; color: var(--gray-600); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* No results */
+.no-results {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--gray-500);
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+  <div class="loading-text">Načítání dat...</div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="2" y="4" width="20" height="16" rx="2" stroke="var(--blue)"/>
+      <path d="M2 7l10 7 10-7" stroke="var(--blue)"/>
+    </svg>
+    <div class="logo-text"><span>Popt</span>.ai Mail</div>
+  </div>
+
+  <div class="search-bar">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Hledat ve zprávách...">
+    <button class="search-clear" id="searchClear" title="Vymazat">&times;</button>
+  </div>
+
+  <div class="header-stats" id="headerStats"></div>
+</header>
+
+<!-- Main layout -->
+<div class="main">
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-item active" data-category="all">
+      <div class="sidebar-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      </div>
+      <span class="sidebar-label">Všechny zprávy</span>
+      <span class="sidebar-count" id="countAll">0</span>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-heading">Kategorie</div>
+    <div class="sidebar-item" data-category="demolice">
+      <div class="category-dot" style="background: #d93025"></div>
+      <span class="sidebar-label">Demolice / Stavby</span>
+      <span class="sidebar-count" id="countDemolice">0</span>
+    </div>
+    <div class="sidebar-item" data-category="elektro">
+      <div class="category-dot" style="background: #f9ab00"></div>
+      <span class="sidebar-label">Elektrorevize</span>
+      <span class="sidebar-count" id="countElektro">0</span>
+    </div>
+    <div class="sidebar-item" data-category="bazeny">
+      <div class="category-dot" style="background: #1a73e8"></div>
+      <span class="sidebar-label">Bazény</span>
+      <span class="sidebar-count" id="countBazeny">0</span>
+    </div>
+  </nav>
+
+  <!-- Email list -->
+  <div class="email-list-container">
+    <div class="email-list-toolbar">
+      <span id="listInfo" style="flex:1"></span>
+      <button class="sort-btn active" id="sortNewest" data-sort="newest">Nejnovější</button>
+      <button class="sort-btn" id="sortOldest" data-sort="oldest">Nejstarší</button>
+    </div>
+    <div class="email-list" id="emailList"></div>
+  </div>
+
+  <!-- Detail panel -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="detail-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 7l10 7 10-7"/>
+      </svg>
+      <p>Vyberte zprávu</p>
+      <small>Klikněte na zprávu vlevo pro zobrazení detailů</small>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CSV Parser ─────────────────────────────────────────────
+function parseCSV(text) {
+  const rows = [];
+  let i = 0;
+  const len = text.length;
+
+  // Skip BOM if present
+  if (text.charCodeAt(0) === 0xFEFF) i = 1;
+
+  while (i < len) {
+    const row = [];
+    while (i < len) {
+      let value = '';
+      if (text[i] === '"') {
+        // Quoted field
+        i++; // skip opening quote
+        while (i < len) {
+          if (text[i] === '"') {
+            if (i + 1 < len && text[i + 1] === '"') {
+              value += '"';
+              i += 2;
+            } else {
+              i++; // skip closing quote
+              break;
+            }
+          } else {
+            value += text[i];
+            i++;
+          }
+        }
+      } else {
+        // Unquoted field
+        while (i < len && text[i] !== ',' && text[i] !== '\n' && text[i] !== '\r') {
+          value += text[i];
+          i++;
+        }
+      }
+      row.push(value.trim());
+
+      if (i < len && text[i] === ',') {
+        i++; // skip comma
+      } else {
+        break; // end of row
+      }
+    }
+    // Skip line ending
+    if (i < len && text[i] === '\r') i++;
+    if (i < len && text[i] === '\n') i++;
+
+    if (row.length > 1 || (row.length === 1 && row[0] !== '')) {
+      rows.push(row);
+    }
+  }
+  return rows;
+}
+
+// ─── Czech Date Parser ──────────────────────────────────────
+const CZ_MONTHS = {
+  'led': 0, 'úno': 1, 'bře': 2, 'dub': 3, 'kvě': 4, 'čvn': 5,
+  'čvc': 6, 'srp': 7, 'zář': 8, 'říj': 9, 'lis': 10, 'pro': 11
+};
+
+function parseCzechDate(str) {
+  if (!str) return null;
+  // Format: "Úno 9, 2026 @ 3:47 PM"
+  const m = str.match(/^(\S+)\s+(\d+),\s+(\d{4})\s+@\s+(\d+):(\d+)\s+(AM|PM)$/i);
+  if (!m) return null;
+  const monthKey = m[1].toLowerCase().normalize('NFC');
+  let monthNum = -1;
+  for (const [k, v] of Object.entries(CZ_MONTHS)) {
+    if (monthKey.startsWith(k) || k.startsWith(monthKey.slice(0, 3))) {
+      monthNum = v;
+      break;
+    }
+  }
+  // Fallback: try full Czech month names (červen vs červenec)
+  if (monthNum === -1) {
+    const fullNames = [
+      ['leden', 0], ['únor', 1], ['březen', 2], ['duben', 3], ['květen', 4],
+      ['červenec', 6], ['červen', 5], // červenec before červen so longer match wins
+      ['srpen', 7], ['září', 8], ['říjen', 9], ['listopad', 10], ['prosinec', 11]
+    ];
+    for (const [name, idx] of fullNames) {
+      if (monthKey.startsWith(name.slice(0, 3)) || name.startsWith(monthKey)) {
+        monthNum = idx;
+        break;
+      }
+    }
+  }
+  if (monthNum === -1) return null;
+
+  let hour = parseInt(m[4]);
+  const min = parseInt(m[5]);
+  const ampm = m[6].toUpperCase();
+  if (ampm === 'PM' && hour < 12) hour += 12;
+  if (ampm === 'AM' && hour === 12) hour = 0;
+
+  return new Date(parseInt(m[3]), monthNum, parseInt(m[2]), hour, min);
+}
+
+function formatDate(date) {
+  if (!date) return '—';
+  const d = date.getDate();
+  const months = ['led', 'úno', 'bře', 'dub', 'kvě', 'čvn', 'čvc', 'srp', 'zář', 'říj', 'lis', 'pro'];
+  const y = date.getFullYear();
+  const now = new Date();
+  if (date.getFullYear() === now.getFullYear()) {
+    return `${d}. ${months[date.getMonth()]}.`;
+  }
+  return `${d}. ${months[date.getMonth()]}. ${y}`;
+}
+
+function formatDateFull(date) {
+  if (!date) return '—';
+  const days = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+  const months = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+  const d = date.getDate();
+  const h = date.getHours().toString().padStart(2, '0');
+  const m = date.getMinutes().toString().padStart(2, '0');
+  return `${days[date.getDay()]} ${d}. ${months[date.getMonth()]} ${date.getFullYear()}, ${h}:${m}`;
+}
+
+// ─── Avatar Color ───────────────────────────────────────────
+const AVATAR_COLORS = [
+  '#d93025', '#e8710a', '#f9ab00', '#188038', '#1a73e8',
+  '#8430ce', '#e52592', '#007b83', '#4285f4', '#34a853',
+  '#ea4335', '#fbbc04', '#137333', '#185abc', '#a142f4',
+  '#c5221f', '#e37400', '#0d652d', '#1967d2', '#9334e6'
+];
+
+function getAvatarColor(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = ((hash << 5) - hash + name.charCodeAt(i)) | 0;
+  }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+}
+
+function getInitials(name) {
+  if (!name) return '?';
+  const parts = name.replace(/[^a-záčďéěíňóřšťúůýžA-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ\s]/g, '').trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  return (parts[0] || '?').slice(0, 2).toUpperCase();
+}
+
+// ─── Escape HTML ────────────────────────────────────────────
+function esc(s) {
+  if (!s) return '';
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ─── State ──────────────────────────────────────────────────
+let allMessages = [];
+let filteredMessages = [];
+let activeCategory = 'all';
+let sortOrder = 'newest';
+let searchQuery = '';
+let selectedId = -1;
+
+const CATEGORIES = {
+  demolice: { label: 'Demolice / Stavby', color: '#d93025', bg: '#fce8e6' },
+  elektro:  { label: 'Elektrorevize',     color: '#f9ab00', bg: '#fef7e0' },
+  bazeny:   { label: 'Bazény',            color: '#1a73e8', bg: '#e8f0fe' }
+};
+
+// ─── Load Data ──────────────────────────────────────────────
+async function loadData() {
+  const files = [
+    { name: 'formator-kontakt-260215185521.csv', category: 'demolice', fields: ['timestamp', 'name', 'email', 'phone', 'message'] },
+    { name: 'formator-kontaktni-formular-260215185733.csv', category: 'elektro', fields: ['timestamp', 'name', 'email', 'phone', 'file', 'message'] },
+    { name: 'formator-kontaktny-formular-260215185927.csv', category: 'bazeny', fields: ['timestamp', 'name', 'email', 'phone', 'height', 'width', 'length', 'poolType', 'message'] }
+  ];
+
+  const messages = [];
+  let id = 0;
+
+  for (const file of files) {
+    let text;
+    try {
+      const resp = await fetch(file.name);
+      if (!resp.ok) throw new Error(resp.statusText);
+      text = await resp.text();
+    } catch (e) {
+      console.warn(`Failed to fetch ${file.name}: ${e.message}`);
+      continue;
+    }
+
+    const rows = parseCSV(text);
+    // Skip header row
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      const msg = { id: id++, category: file.category };
+
+      file.fields.forEach((f, i) => {
+        msg[f] = (row[i] || '').trim();
+      });
+
+      // Clean up phone: remove surrounding quotes
+      if (msg.phone) {
+        msg.phone = msg.phone.replace(/^'+|'+$/g, '');
+      }
+
+      msg.date = parseCzechDate(msg.timestamp);
+      msg.dateSort = msg.date ? msg.date.getTime() : 0;
+
+      messages.push(msg);
+    }
+  }
+
+  return messages;
+}
+
+// ─── Render ─────────────────────────────────────────────────
+function filterAndSort() {
+  let msgs = allMessages;
+
+  // Category filter
+  if (activeCategory !== 'all') {
+    msgs = msgs.filter(m => m.category === activeCategory);
+  }
+
+  // Search
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    msgs = msgs.filter(m =>
+      (m.name && m.name.toLowerCase().includes(q)) ||
+      (m.email && m.email.toLowerCase().includes(q)) ||
+      (m.message && m.message.toLowerCase().includes(q)) ||
+      (m.phone && m.phone.includes(q))
+    );
+  }
+
+  // Sort
+  msgs.sort((a, b) => sortOrder === 'newest' ? b.dateSort - a.dateSort : a.dateSort - b.dateSort);
+
+  filteredMessages = msgs;
+}
+
+function updateCounts() {
+  const counts = { all: allMessages.length, demolice: 0, elektro: 0, bazeny: 0 };
+  allMessages.forEach(m => counts[m.category]++);
+  document.getElementById('countAll').textContent = counts.all;
+  document.getElementById('countDemolice').textContent = counts.demolice;
+  document.getElementById('countElektro').textContent = counts.elektro;
+  document.getElementById('countBazeny').textContent = counts.bazeny;
+}
+
+function renderList() {
+  const container = document.getElementById('emailList');
+  const info = document.getElementById('listInfo');
+
+  if (filteredMessages.length === 0) {
+    container.innerHTML = '<div class="no-results">Žádné zprávy nenalezeny</div>';
+    info.textContent = '0 zpráv';
+    return;
+  }
+
+  info.textContent = `${filteredMessages.length} zpráv`;
+
+  // Virtual-ish render: render all since max ~1839 items is fine
+  const html = filteredMessages.map(m => {
+    const cat = CATEGORIES[m.category];
+    const initials = getInitials(m.name);
+    const color = getAvatarColor(m.name || '');
+    const preview = (m.message || '').replace(/\s+/g, ' ').slice(0, 100);
+    const isActive = m.id === selectedId;
+
+    return `<div class="email-item${isActive ? ' active' : ''}" data-id="${m.id}">
+      <div class="avatar" style="background:${color}">${esc(initials)}</div>
+      <div class="email-content">
+        <div class="email-top-row">
+          <span class="email-sender">${esc(m.name || '(bez jména)')}</span>
+          <span class="email-date">${formatDate(m.date)}</span>
+        </div>
+        <div class="email-preview"><span class="email-category-tag" style="background:${cat.bg};color:${cat.color}">${esc(cat.label.split(' ')[0])}</span>${esc(preview)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = html;
+}
+
+function renderDetail() {
+  const panel = document.getElementById('detailPanel');
+
+  if (selectedId === -1) {
+    panel.innerHTML = `<div class="detail-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 7l10 7 10-7"/>
+      </svg>
+      <p>Vyberte zprávu</p>
+      <small>Klikněte na zprávu vlevo pro zobrazení detailů</small>
+    </div>`;
+    return;
+  }
+
+  const m = allMessages.find(msg => msg.id === selectedId);
+  if (!m) return;
+
+  const cat = CATEGORIES[m.category];
+  const initials = getInitials(m.name);
+  const color = getAvatarColor(m.name || '');
+
+  // Build extra fields
+  let fieldsHtml = '';
+  const extraFields = [];
+
+  extraFields.push({ label: 'Telefon', value: m.phone || '—' });
+
+  if (m.category === 'bazeny') {
+    if (m.poolType) extraFields.push({ label: 'Druh bazénu', value: m.poolType });
+    if (m.length) extraFields.push({ label: 'Délka (m)', value: m.length });
+    if (m.width) extraFields.push({ label: 'Šířka (m)', value: m.width });
+    if (m.height) extraFields.push({ label: 'Výška (m)', value: m.height });
+  }
+
+  if (m.category === 'elektro' && m.file) {
+    extraFields.push({ label: 'Příloha', value: m.file });
+  }
+
+  if (extraFields.length > 0) {
+    fieldsHtml = `<div class="detail-fields">
+      <h4>Kontaktní údaje</h4>
+      ${extraFields.map(f => `<div class="detail-field">
+        <span class="detail-field-label">${esc(f.label)}</span>
+        <span class="detail-field-value">${f.label === 'Telefon' && f.value !== '—'
+          ? `<a href="tel:${esc(f.value.replace(/\s/g, ''))}">${esc(f.value)}</a>`
+          : esc(f.value)}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  panel.innerHTML = `
+    <div class="detail-header">
+      <div class="detail-category-badge" style="background:${cat.bg};color:${cat.color}">${esc(cat.label)}</div>
+    </div>
+    <div class="detail-sender-row">
+      <div class="detail-avatar" style="background:${color}">${esc(initials)}</div>
+      <div class="detail-sender-info">
+        <div class="detail-sender-name">${esc(m.name || '(bez jména)')}</div>
+        <div class="detail-sender-email"><a href="mailto:${esc(m.email)}" style="color:var(--gray-600);text-decoration:none">${esc(m.email)}</a></div>
+      </div>
+      <div class="detail-date">${formatDateFull(m.date)}</div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-message">${esc(m.message || '(bez zprávy)')}</div>
+      ${fieldsHtml}
+    </div>`;
+}
+
+function render() {
+  filterAndSort();
+  renderList();
+  renderDetail();
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  const stats = document.getElementById('headerStats');
+  if (searchQuery) {
+    stats.textContent = `${filteredMessages.length} výsledků`;
+  } else if (activeCategory !== 'all') {
+    stats.textContent = `${filteredMessages.length} zpráv v kategorii`;
+  } else {
+    stats.textContent = `${allMessages.length} zpráv celkem`;
+  }
+}
+
+// ─── Event Handlers ─────────────────────────────────────────
+function setupEvents() {
+  // Sidebar
+  document.getElementById('sidebar').addEventListener('click', (e) => {
+    const item = e.target.closest('.sidebar-item');
+    if (!item) return;
+    const cat = item.dataset.category;
+    if (!cat) return;
+    activeCategory = cat;
+    document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+    item.classList.add('active');
+    selectedId = -1;
+    render();
+  });
+
+  // Email list click
+  document.getElementById('emailList').addEventListener('click', (e) => {
+    const item = e.target.closest('.email-item');
+    if (!item) return;
+    selectedId = parseInt(item.dataset.id);
+    render();
+    // Scroll detail to top
+    document.getElementById('detailPanel').scrollTop = 0;
+  });
+
+  // Sort buttons
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sortOrder = btn.dataset.sort;
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  let searchTimeout;
+
+  searchInput.addEventListener('input', () => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      searchQuery = searchInput.value.trim();
+      searchClear.classList.toggle('visible', searchQuery.length > 0);
+      selectedId = -1;
+      render();
+    }, 200);
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchQuery = '';
+    searchClear.classList.remove('visible');
+    selectedId = -1;
+    render();
+    searchInput.focus();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+
+    if (e.key === 'ArrowDown' || e.key === 'j') {
+      e.preventDefault();
+      const idx = filteredMessages.findIndex(m => m.id === selectedId);
+      if (idx < filteredMessages.length - 1) {
+        selectedId = filteredMessages[idx + 1].id;
+        render();
+        scrollToSelected();
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'k') {
+      e.preventDefault();
+      const idx = filteredMessages.findIndex(m => m.id === selectedId);
+      if (idx > 0) {
+        selectedId = filteredMessages[idx - 1].id;
+        render();
+        scrollToSelected();
+      }
+    } else if (e.key === 'Escape') {
+      selectedId = -1;
+      render();
+    } else if (e.key === '/') {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+}
+
+function scrollToSelected() {
+  const el = document.querySelector(`.email-item[data-id="${selectedId}"]`);
+  if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ─── Init ───────────────────────────────────────────────────
+(async function init() {
+  setupEvents();
+
+  try {
+    allMessages = await loadData();
+    updateCounts();
+    render();
+  } catch (e) {
+    console.error('Error loading data:', e);
+    document.getElementById('emailList').innerHTML =
+      '<div class="no-results">Chyba při načítání dat. Ujistěte se, že soubory CSV jsou ve stejné složce.</div>';
+  }
+
+  // Hide loading
+  document.getElementById('loading').classList.add('hidden');
+  setTimeout(() => document.getElementById('loading').remove(), 300);
+})();
+</script>
+</body>
+</html>
